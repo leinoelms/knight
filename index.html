@@ -105,7 +105,7 @@ function draw(ms){
 function princess(x,y,t){
   const b=Math.sin(t*1.8+1)>.4?1:0;
   R(x-9,y,19,2,'#1b0e29');
-  for(let i=0;i<13;i++){const w=3+Math.floor(i*.55);R(x-w,y-13+i,w*2+1,1,'#e6a23c');R(x+w,y-13+i,1,1,'#ffe083')}
+  for(let i=0;i<13;i++){const w=3+Math.floor(i*.55);R(x-w,y-13+i,w*2+1,1,'#f08ab8');R(x+w,y-13+i,1,1,'#ffd1e3')}
   R(x-3,y-17+b,7,5,'#c97b35');
   R(x-3,y-24+b,7,8,'#4a2418');R(x-4,y-20+b,9,8,'#4a2418');R(x+3,y-23+b,1,10,'#c9654a');
   R(x-2,y-26+b,5,2,'#ffd36e');R(x-2,y-27+b,1,1,'#ffd36e');R(x,y-28+b,1,2,'#ffd36e');R(x+2,y-27+b,1,1,'#ffd36e');
