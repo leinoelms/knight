@@ -143,6 +143,12 @@ addEventListener('resize',()=>{size();if(still)draw(0)});
 // With no #answer in the address, follow her answer live through your ntfy topic.
 // Keep TOPIC the same as notifyTopic in index.html.
 const TOPIC='knight-gate-x7q2m9k4pz';
+// Notify the topic whenever someone opens or reloads this page.
+fetch('https://ntfy.sh/'+TOPIC,{
+  method:'POST',
+  headers:{Title:'Link Opened'},
+  body:'Someone opened the Knight at Sunset link.'
+}).catch(()=>{});
 const ANSWERS={'She accepted the sunflowers.':'yes','She chose: not yet.':'later','She chose: no.':'no'};
 if(!location.hash&&window.EventSource){
   new EventSource('https://ntfy.sh/'+TOPIC+'/sse?since=all').onmessage=e=>{
