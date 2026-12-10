@@ -94,7 +94,7 @@ function draw(ms){
   const ky=Math.round(H*.89);
   if(mode!=='no')knight(kx,ky,t);
   if(mode==='yes')princess(kx+18,ky,t);
-  if(mode!=='no')sunflower(mode==='yes'?kx+27:kx+10,ky,t);
+  if(mode==='later')sunflower(kx+10,ky,t);
   // drifting embers
   for(let i=0;i<14;i++){
     const x=(rnd(i+50)*W+t*(4+rnd(i)*6))%W,y=H-((rnd(i+80)*H*.6+t*5)%(H*.6));
@@ -111,9 +111,10 @@ function princess(x,y,t){
   R(x-2,y-26+b,5,2,'#ffd36e');R(x-2,y-27+b,1,1,'#ffd36e');R(x,y-28+b,1,2,'#ffd36e');R(x+2,y-27+b,1,1,'#ffd36e');
 }
 function sunflower(x,y,t){
-  const s=Math.round(Math.sin(t*2)*.6);
-  R(x,y-17,1,12,'#4f9a4e');R(x+1,y-12,2,1,'#4f9a4e');
-  R(x-2+s,y-22,5,5,'#ffc21f');R(x-1+s,y-23,3,7,'#ffc21f');R(x-3+s,y-21,7,3,'#ffc21f');R(x-1+s,y-21,3,3,'#5a3416');
+  const s=Math.round(Math.sin(t*2)*.3);
+  R(x,y-11,1,7,'#456b49');
+  R(x-1+s,y-14,3,3,'#b58a43');R(x+s,y-15,1,1,'#c9a45b');
+  R(x+s,y-14,1,1,'#654a32');
 }
 function knight(x,y,t){
   // seen from behind, sitting and resting on the grass
