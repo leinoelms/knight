@@ -8,10 +8,28 @@
 <style>
 html,body{margin:0;height:100%;background:#241743;overflow:hidden}
 canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
+#knightBtn{position:fixed;display:none;background:transparent;border:0;padding:0;cursor:pointer;z-index:2}
+#knightBtn:focus-visible{outline:2px dashed #ffe083;outline-offset:2px}
+#ask{position:fixed;inset:0;z-index:5;display:none;align-items:center;justify-content:center;background:rgba(20,10,35,.6);padding:1rem}
+#ask.on{display:flex}
+#ask .box{max-width:21rem;width:100%;background:#2b1838;color:#ffe9d0;border:3px solid #ffb06b;box-shadow:0 0 0 3px #160b22,6px 6px 0 3px #160b22;padding:1.4rem 1.2rem;text-align:center;font-family:"Courier New",monospace}
+#ask p{margin:0 0 1.1rem;font-size:1.1rem;line-height:1.5}
+#ask .row{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+#ask a,#ask button{font:inherit;font-weight:bold;font-size:1rem;padding:.65rem 1rem;border:3px solid #160b22;cursor:pointer;text-decoration:none;color:#160b22}
+#ask a{background:#ffd36e}
+#ask button{background:#c9bfe0}
+#ask a:hover,#ask button:hover{filter:brightness(1.1)}
 </style>
 </head>
 <body>
 <canvas id="c" role="img" aria-label="A knight on a cliff watching the sun set over the sea"></canvas>
+<button id="knightBtn" aria-label="The knight: talk to him"></button>
+<div id="ask" role="dialog" aria-modal="true" aria-labelledby="askTxt">
+  <div class="box">
+    <p id="askTxt">Do you want to join the knight?</p>
+    <div class="row"><a id="askGo" href="https://leinoelms.github.io/for-you/" target="_blank" rel="noopener">Open link</a><button id="askNo" type="button">Cancel</button></div>
+  </div>
+</div>
 <script>
 const c=document.getElementById('c'),g=c.getContext('2d');
 let W,H,hz,sx,stars,clouds,mode;
@@ -93,6 +111,14 @@ function draw(ms){
   }
   const ky=Math.round(H*.89);
   if(mode!=='no')knight(kx,ky,t);
+  const kb=document.getElementById('knightBtn');
+  if(mode==='no'){kb.style.display='none'}
+  else{
+    const sw=c.clientWidth/W,sh=c.clientHeight/H;
+    kb.style.display='block';
+    kb.style.left=(kx-10)*sw+'px';kb.style.top=(ky-31)*sh+'px';
+    kb.style.width=22*sw+'px';kb.style.height=34*sh+'px';
+  }
   if(mode==='yes')princess(kx+18,ky,t);
   if(mode==='later')sunflower(kx+10,ky,t);
   // drifting embers
@@ -161,6 +187,13 @@ if(!location.hash&&window.EventSource){
 }
 addEventListener('hashchange',()=>{pick();if(still)draw(0)});
 requestAnimationFrame(draw);
+const ask=document.getElementById('ask'),kbtn=document.getElementById('knightBtn');
+function openAsk(){ask.classList.add('on');document.getElementById('askNo').focus()}
+function closeAsk(){ask.classList.remove('on');kbtn.focus()}
+kbtn.addEventListener('click',openAsk);
+document.getElementById('askNo').addEventListener('click',closeAsk);
+ask.addEventListener('click',e=>{if(e.target===ask)closeAsk()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ask.classList.contains('on'))closeAsk()});
 </script>
 </body>
 </html>
