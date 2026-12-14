@@ -110,7 +110,12 @@ function draw(ms){
     R(x,y-2,1,3,'#4a2448');R(x+sw,y-3,1,1,i%9?'#8d3d5c':'#ffc98a');
   }
   const ky=Math.round(H*.89);
-  if(mode!=='no')knight(kx,ky,t);
+  if(mode!=='no'){
+    const ph=t%5,glow=ph<1.6?Math.sin(Math.PI*ph/1.6):0; // soft pulse every 5 seconds
+    if(glow>0){g.shadowColor='#ffe083';g.shadowBlur=10*glow}
+    knight(kx,ky,t);
+    g.shadowBlur=0;g.shadowColor='transparent';
+  }
   const kb=document.getElementById('knightBtn');
   if(mode==='no'){kb.style.display='none'}
   else{
