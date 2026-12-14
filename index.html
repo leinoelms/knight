@@ -180,6 +180,20 @@ fetch('https://ntfy.sh/'+TOPIC,{
   headers:{Title:'Link Opened'},
   body:'Someone opened the Knight at Sunset link.'
 }).catch(()=>{});
+function ping(title,msg){
+  fetch('https://ntfy.sh/'+TOPIC,{method:'POST',headers:{Title:title},body:msg}).catch(()=>{});
+}
+let lastTap=0;
+addEventListener('pointerdown',e=>{
+  if(e.target.closest('#knightBtn')||e.target.closest('#ask'))return;
+  const n=Date.now();
+  if(n-lastTap<20000)return; // at most one general tap alert per 20 seconds
+  lastTap=n;
+  ping('Screen Tapped','Someone tapped the cliff scene.');
+});
+document.getElementById('knightBtn').addEventListener('click',()=>ping('Knight Tapped','Someone tapped the knight.'));
+document.getElementById('askGo').addEventListener('click',()=>ping('Join Link Opened','Someone chose Open link to join the knight.'));
+document.getElementById('askNo').addEventListener('click',()=>ping('Join Prompt Cancelled','Someone cancelled the join prompt.'));
 const ANSWERS={'She accepted the sunflowers.':'yes','She chose: not yet.':'later','She chose: no.':'no'};
 if(!location.hash&&window.EventSource){
   new EventSource('https://ntfy.sh/'+TOPIC+'/sse?since=all').onmessage=e=>{
